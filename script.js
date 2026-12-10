@@ -1,11 +1,49 @@
 /* =========================================
-   1. WAIT FOR THE PAGE TO LOAD
+   1. LOADING SCREEN FAILSAFE
+========================================= */
+
+let loadingInterval = null;
+
+function hidePageLoader() {
+    const loader = document.getElementById("page-loader");
+    const progressBar = document.getElementById("loader-progress-bar");
+    const percentage = document.getElementById("loader-percentage");
+
+    if (loadingInterval) {
+        clearInterval(loadingInterval);
+        loadingInterval = null;
+    }
+
+    if (progressBar) {
+        progressBar.style.width = "100%";
+    }
+
+    if (percentage) {
+        percentage.textContent = "100%";
+    }
+
+    if (loader) {
+        loader.classList.add("loader-hidden");
+    }
+}
+
+// Hide shortly after all page resources finish loading.
+window.addEventListener("load", () => {
+    setTimeout(hidePageLoader, 500);
+});
+
+// Emergency fallback if the page gets stuck.
+setTimeout(hidePageLoader, 5500);
+
+
+/* =========================================
+   2. WAIT FOR THE PAGE TO LOAD
 ========================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
 
     /* =====================================
-       2. PREMIUM LOADING SCREEN
+       3. PREMIUM LOADING SCREEN
     ===================================== */
 
     const loader = document.getElementById("page-loader");
@@ -16,35 +54,34 @@ document.addEventListener("DOMContentLoaded", () => {
 
         let progress = 0;
 
-        const loadingInterval = setInterval(() => {
+        loadingInterval = setInterval(() => {
 
             progress += Math.floor(Math.random() * 8) + 3;
 
             if (progress >= 100) {
                 progress = 100;
                 clearInterval(loadingInterval);
+                loadingInterval = null;
             }
 
             progressBar.style.width = progress + "%";
             percentage.textContent = progress + "%";
 
             if (progress === 100) {
-                setTimeout(() => {
-                    loader.classList.add("loader-hidden");
-                }, 400);
+                setTimeout(hidePageLoader, 400);
             }
 
         }, 100);
 
     } else if (loader) {
 
-        loader.classList.add("loader-hidden");
+        hidePageLoader();
 
     }
 
 
     /* =====================================
-       3. HERO TYPING ANIMATION
+       4. HERO TYPING ANIMATION
     ===================================== */
 
     const typingElement = document.getElementById("typing");
@@ -66,13 +103,9 @@ document.addEventListener("DOMContentLoaded", () => {
             const currentWord = words[wordIndex];
 
             if (deleting) {
-
                 characterIndex--;
-
             } else {
-
                 characterIndex++;
-
             }
 
             typingElement.textContent =
@@ -103,7 +136,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================
-       4. DARK / LIGHT THEME TOGGLE
+       5. DARK / LIGHT THEME TOGGLE
     ===================================== */
 
     const themeButton = document.getElementById("theme-toggle");
@@ -113,20 +146,22 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!themeButton) return;
 
         if (document.body.classList.contains("light-mode")) {
-
             themeButton.textContent = "🌙 Dark Mode";
-
         } else {
-
             themeButton.textContent = "☀️ Light Mode";
-
         }
 
     }
 
     if (themeButton) {
 
-        const savedTheme = localStorage.getItem("portfolio-theme");
+        let savedTheme = null;
+
+        try {
+            savedTheme = localStorage.getItem("portfolio-theme");
+        } catch (error) {
+            console.warn("Theme preference could not be loaded.");
+        }
 
         if (savedTheme === "light") {
             document.body.classList.add("light-mode");
@@ -141,10 +176,14 @@ document.addEventListener("DOMContentLoaded", () => {
             const isLight =
                 document.body.classList.contains("light-mode");
 
-            localStorage.setItem(
-                "portfolio-theme",
-                isLight ? "light" : "dark"
-            );
+            try {
+                localStorage.setItem(
+                    "portfolio-theme",
+                    isLight ? "light" : "dark"
+                );
+            } catch (error) {
+                console.warn("Theme preference could not be saved.");
+            }
 
             updateThemeButton();
 
@@ -154,7 +193,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================
-       5. SKILL PROGRESS BARS
+       6. SKILL PROGRESS BARS
     ===================================== */
 
     const skillBars = document.querySelectorAll(".skill-progress");
@@ -163,10 +202,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
         skillBars.forEach(bar => {
 
-            const level = bar.dataset.level;
+            const level = Number(bar.dataset.level);
 
-            if (level) {
-                bar.style.width = level + "%";
+            if (Number.isFinite(level)) {
+                bar.style.width = Math.min(100, Math.max(0, level)) + "%";
             }
 
         });
@@ -175,36 +214,38 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if ("IntersectionObserver" in window) {
 
-        const skillObserver = new IntersectionObserver(entries => {
-
-            entries.forEach(entry => {
-
-                if (entry.isIntersecting) {
-
-                    animateSkillBars();
-                    skillObserver.disconnect();
-
-                }
-
-            });
-
-        }, { threshold: 0.2 });
-
         const skillsSection = document.getElementById("skills");
 
         if (skillsSection) {
+
+            const skillObserver = new IntersectionObserver(entries => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        animateSkillBars();
+                        skillObserver.disconnect();
+
+                    }
+
+                });
+
+            }, { threshold: 0.2 });
+
             skillObserver.observe(skillsSection);
+
+        } else {
+            animateSkillBars();
         }
 
     } else {
-
         animateSkillBars();
-
     }
 
 
     /* =====================================
-       6. SKILL PERCENTAGE COUNTERS
+       7. SKILL PERCENTAGE COUNTERS
     ===================================== */
 
     const counters = document.querySelectorAll(".skill-percentage");
@@ -267,7 +308,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================
-       7. SKILL SEARCH AND CATEGORY FILTERS
+       8. SKILL SEARCH AND CATEGORY FILTERS
     ===================================== */
 
     const skillSearch = document.getElementById("skill-search");
@@ -279,7 +320,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function getSkillCategory(card) {
 
-        const title = card.querySelector("summary")?.textContent.toLowerCase() || "";
+        const title =
+            card.querySelector("summary")?.textContent.toLowerCase() || "";
+
         const content = card.textContent.toLowerCase();
 
         if (
@@ -364,9 +407,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (skillSearch) {
-
         skillSearch.addEventListener("input", filterSkills);
-
     }
 
     filterButtons.forEach(button => {
@@ -379,7 +420,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             button.classList.add("active");
 
-            activeSkillFilter = button.dataset.filter;
+            activeSkillFilter = button.dataset.filter || "all";
 
             filterSkills();
 
@@ -389,11 +430,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================
-       8. PROJECT SEARCH
+       9. PROJECT SEARCH
     ===================================== */
 
     const projectSearch = document.getElementById("project-search");
-
     const projectCards = document.querySelectorAll(".project-card");
 
     if (projectSearch) {
@@ -420,7 +460,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================
-       9. RANDOM PROJECT PICKER
+       10. RANDOM PROJECT PICKER
     ===================================== */
 
     const pickProjectButton =
@@ -492,7 +532,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================
-       10. INTERACTIVE CASE STUDY
+       11. INTERACTIVE CASE STUDY
     ===================================== */
 
     const caseTabs = document.querySelectorAll(".case-tab");
@@ -541,181 +581,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================
-       11. RANDOM COLOR PALETTE GENERATOR
-    ===================================== */
-
-    const generatePaletteButton =
-        document.getElementById("generate-palette");
-
-    const paletteContainer =
-        document.getElementById("palette-swatches");
-
-    const paletteMessage =
-        document.getElementById("palette-message");
-
-    function randomHexColor() {
-
-        return "#" + Math.floor(
-            Math.random() * 16777215
-        ).toString(16).padStart(6, "0").toUpperCase();
-
-    }
-
-    function createSwatch(color) {
-
-        const button = document.createElement("button");
-
-        button.type = "button";
-        button.className = "swatch";
-        button.dataset.color = color;
-        button.style.setProperty("--swatch", color);
-
-        const label = document.createElement("span");
-
-        label.textContent = color;
-
-        button.appendChild(label);
-
-        return button;
-
-    }
-
-    if (generatePaletteButton && paletteContainer) {
-
-        generatePaletteButton.addEventListener("click", () => {
-
-            paletteContainer.replaceChildren();
-
-            for (let i = 0; i < 5; i++) {
-
-                const color = randomHexColor();
-
-                paletteContainer.appendChild(
-                    createSwatch(color)
-                );
-
-            }
-
-            if (paletteMessage) {
-
-                paletteMessage.textContent =
-                    "Fresh palette generated! Click a color to copy it.";
-
-            }
-
-        });
-
-        paletteContainer.addEventListener("click", async event => {
-
-            const swatch = event.target.closest(".swatch");
-
-            if (!swatch) return;
-
-            const color = swatch.dataset.color;
-
-            try {
-
-                if (!navigator.clipboard || !window.isSecureContext) {
-                    throw new Error("Clipboard unavailable");
-                }
-
-                await navigator.clipboard.writeText(color);
-
-                if (paletteMessage) {
-                    paletteMessage.textContent =
-                        color + " copied to clipboard!";
-                }
-
-            } catch (error) {
-
-                if (paletteMessage) {
-                    paletteMessage.textContent =
-                        "Your color is " + color + ". You can copy it manually.";
-                }
-
-            }
-
-        });
-
-    }
-
-
-    /* =====================================
-       12. KEYBOARD SHORTCUTS
-    ===================================== */
-
-    document.addEventListener("keydown", event => {
-
-        const activeElement = document.activeElement;
-
-        const isTyping =
-            activeElement &&
-            (
-                activeElement.tagName === "INPUT" ||
-                activeElement.tagName === "TEXTAREA" ||
-                activeElement.isContentEditable
-            );
-
-        if (event.ctrlKey || event.metaKey || event.altKey) {
-            return;
-        }
-
-        if (isTyping) {
-            return;
-        }
-
-        // Press / to focus project search
-
-        if (event.key === "/" && projectSearch) {
-
-            event.preventDefault();
-            projectSearch.focus();
-
-        }
-
-        // Press T to switch themes
-
-        if (event.key.toLowerCase() === "t" && themeButton) {
-
-            themeButton.click();
-
-        }
-
-        // Press Escape to clear project search
-
-        if (event.key === "Escape") {
-
-            if (projectSearch) {
-
-                projectSearch.value = "";
-
-                projectCards.forEach(card => {
-                    card.style.display = "";
-                });
-
-            }
-
-            if (skillSearch) {
-
-                skillSearch.value = "";
-
-                filterSkills();
-
-            }
-
-        }
-
-    });
-
-
-    /* =====================================
-       13. SECRET TERMINAL
+       12. SECRET TERMINAL
     ===================================== */
 
     const terminalForm = document.getElementById("terminal-form");
-
     const terminalInput = document.getElementById("terminal-input");
-
     const terminalOutput = document.getElementById("terminal-output");
 
     const terminalCommands = {
@@ -791,53 +661,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================
-       14. VISITOR CHALLENGE
+       13. GUESTBOOK
     ===================================== */
 
-    const challengeButtons =
-        document.querySelectorAll(".challenge-options button");
-
-    const challengeFeedback =
-        document.getElementById("challenge-feedback");
-
-    challengeButtons.forEach(button => {
-
-        button.addEventListener("click", () => {
-
-            const answer = button.dataset.answer;
-
-            if (answer === "javascript") {
-
-                challengeFeedback.textContent =
-                    "🎉 Correct! JavaScript powers the interactive behavior. Bonus fact: it can also communicate with servers using APIs!";
-
-            } else {
-
-                challengeFeedback.textContent =
-                    "Not quite! Give it another try. Think about the language that handles clicks, animations and interactions.";
-
-            }
-
-        });
-
-    });
-
-
-    /* =====================================
-       15. GUESTBOOK
-    ===================================== */
-
-    const guestbookForm =
-        document.getElementById("guestbook-form");
-
-    const guestName =
-        document.getElementById("guest-name");
-
-    const guestMessage =
-        document.getElementById("guest-message");
-
-    const guestbookEntries =
-        document.getElementById("guestbook-entries");
+    const guestbookForm = document.getElementById("guestbook-form");
+    const guestName = document.getElementById("guest-name");
+    const guestMessage = document.getElementById("guest-message");
+    const guestbookEntries = document.getElementById("guestbook-entries");
 
     const GUESTBOOK_KEY = "ian-portfolio-guestbook";
 
@@ -875,12 +705,10 @@ document.addEventListener("DOMContentLoaded", () => {
             const item = document.createElement("li");
 
             const name = document.createElement("strong");
-
             const text = document.createElement("span");
 
             name.textContent = message.name || "Guest";
-
-            text.textContent = message.message;
+            text.textContent = message.message || "";
 
             item.appendChild(name);
             item.appendChild(text);
@@ -905,7 +733,6 @@ document.addEventListener("DOMContentLoaded", () => {
             event.preventDefault();
 
             const name = guestName.value.trim() || "Guest";
-
             const message = guestMessage.value.trim();
 
             if (!message) return;
@@ -923,9 +750,7 @@ document.addEventListener("DOMContentLoaded", () => {
             messages.push({
 
                 name: name.substring(0, 35),
-
                 message: message.substring(0, 180),
-
                 date: new Date().toISOString()
 
             });
@@ -953,7 +778,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================
-       16. BACK TO TOP BUTTON
+       14. BACK TO TOP BUTTON
     ===================================== */
 
     const backToTop = document.getElementById("back-to-top");
@@ -963,13 +788,9 @@ document.addEventListener("DOMContentLoaded", () => {
         window.addEventListener("scroll", () => {
 
             if (window.scrollY > 350) {
-
                 backToTop.classList.add("visible");
-
             } else {
-
                 backToTop.classList.remove("visible");
-
             }
 
         });
@@ -977,11 +798,8 @@ document.addEventListener("DOMContentLoaded", () => {
         backToTop.addEventListener("click", () => {
 
             window.scrollTo({
-
                 top: 0,
-
                 behavior: "smooth"
-
             });
 
         });
@@ -990,7 +808,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     /* =====================================
-       17. SCROLL REVEAL ANIMATIONS
+       15. SCROLL REVEAL ANIMATIONS
     ===================================== */
 
     const revealElements = document.querySelectorAll(
@@ -998,9 +816,7 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
     revealElements.forEach(element => {
-
         element.classList.add("reveal");
-
     });
 
     if ("IntersectionObserver" in window) {
@@ -1020,30 +836,24 @@ document.addEventListener("DOMContentLoaded", () => {
             });
 
         }, {
-
             threshold: 0.1
-
         });
 
         revealElements.forEach(element => {
-
             revealObserver.observe(element);
-
         });
 
     } else {
 
         revealElements.forEach(element => {
-
             element.classList.add("active");
-
         });
 
     }
 
 
     /* =====================================
-       18. CONSOLE WELCOME MESSAGE
+       16. CONSOLE WELCOME MESSAGE
     ===================================== */
 
     console.log(
@@ -1056,20 +866,22 @@ document.addEventListener("DOMContentLoaded", () => {
         "color: #3fb950; font-size: 13px;"
     );
 
-
 });
 
-```javascript
-// =====================================
-// AUTOMATIC GITHUB PROJECT INTEGRATION
-// =====================================
+
+/* =========================================
+   17. AUTOMATIC GITHUB PROJECT INTEGRATION
+========================================= */
 
 async function loadGitHubProjects() {
-    const projectsContainer = document.getElementById("github-projects");
+
+    const projectsContainer =
+        document.getElementById("github-projects");
 
     if (!projectsContainer) return;
 
     try {
+
         const response = await fetch("./github-projects.json");
 
         if (!response.ok) {
@@ -1078,30 +890,42 @@ async function loadGitHubProjects() {
 
         const repositories = await response.json();
 
-        projectsContainer.innerHTML = "";
+        if (!Array.isArray(repositories)) {
+            throw new Error("Invalid GitHub project data.");
+        }
+
+        projectsContainer.replaceChildren();
 
         if (repositories.length === 0) {
-            projectsContainer.textContent = "No public projects found yet.";
+
+            projectsContainer.textContent =
+                "No public projects found yet.";
+
             return;
+
         }
 
         repositories.forEach(repo => {
+
             const card = document.createElement("div");
             card.className = "github-project-card";
 
             const title = document.createElement("h4");
-            title.textContent = repo.name;
+            title.textContent = repo.name || "Untitled project";
 
             const description = document.createElement("p");
+
             description.textContent =
                 repo.description || "No description available yet.";
 
             const meta = document.createElement("div");
             meta.className = "github-project-meta";
+
             meta.textContent =
-                `Language: ${repo.language || "Not specified"} | ⭐ ${repo.stars} | Forks: ${repo.forks}`;
+                `Language: ${repo.language || "Not specified"} | ⭐ ${repo.stars ?? 0} | Forks: ${repo.forks ?? 0}`;
 
             const link = document.createElement("a");
+
             link.href = repo.url;
             link.textContent = "View on GitHub";
             link.target = "_blank";
@@ -1113,15 +937,18 @@ async function loadGitHubProjects() {
             card.appendChild(link);
 
             projectsContainer.appendChild(card);
+
         });
 
     } catch (error) {
+
         console.error("GitHub error:", error);
 
-        projectsContainer.innerHTML =
-            '<p class="github-error">Unable to load projects. Please try again later.</p>';
+        projectsContainer.textContent =
+            "Unable to load projects. Please try again later.";
+
     }
+
 }
 
 loadGitHubProjects();
-```

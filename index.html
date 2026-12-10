@@ -564,7 +564,11 @@
 
 
         <!-- PROJECT DISCOVERY -->
+
         <div class="project-extras">
+
+
+            <!-- PROJECT SPOTLIGHT -->
 
             <article class="feature-panel pick-panel">
 
@@ -612,51 +616,6 @@
                 <div id="case-study-content" class="case-content" role="tabpanel" aria-live="polite">
                     I wanted one place to introduce myself, show what I was learning, and make it easy for people to contact me.
                 </div>
-
-            </article>
-
-
-            <!-- MINI PLAYGROUND -->
-
-            <article class="feature-panel playground">
-
-                <p class="eyebrow">MINI PLAYGROUND</p>
-
-                <h3>Random color palette</h3>
-
-                <p>Generate a fresh set of colors and copy any hex code.</p>
-
-                <div id="palette-swatches" class="palette-swatches" aria-live="polite">
-
-                    <button type="button" class="swatch" data-color="#FF9D45" style="--swatch:#FF9D45">
-                        <span>#FF9D45</span>
-                    </button>
-
-                    <button type="button" class="swatch" data-color="#243B53" style="--swatch:#243B53">
-                        <span>#243B53</span>
-                    </button>
-
-                    <button type="button" class="swatch" data-color="#3FB950" style="--swatch:#3FB950">
-                        <span>#3FB950</span>
-                    </button>
-
-                    <button type="button" class="swatch" data-color="#58A6FF" style="--swatch:#58A6FF">
-                        <span>#58A6FF</span>
-                    </button>
-
-                    <button type="button" class="swatch" data-color="#F4EBD0" style="--swatch:#F4EBD0">
-                        <span>#F4EBD0</span>
-                    </button>
-
-                </div>
-
-                <button type="button" class="feature-button" id="generate-palette">
-                    🎨 Generate palette
-                </button>
-
-                <p id="palette-message" class="small-note" aria-live="polite">
-                    Tap a color to copy its hex code.
-                </p>
 
             </article>
 
@@ -719,19 +678,44 @@
             </article>
 
 
-            <!-- KEYBOARD SHORTCUTS -->
+            <!-- AVAILABILITY AND FOCUS -->
 
-            <article class="feature-panel shortcuts-panel">
+            <article class="feature-panel availability-panel">
 
-                <p class="eyebrow">POWER USER CORNER</p>
+                <p class="eyebrow">PROFESSIONAL PROFILE</p>
 
-                <h3>Keyboard shortcuts</h3>
+                <h3>Availability &amp; Focus</h3>
 
-                <ul class="shortcut-list">
-                    <li><kbd>/</kbd><span>Focus project search</span></li>
-                    <li><kbd>T</kbd><span>Toggle dark / light theme</span></li>
-                    <li><kbd>Esc</kbd><span>Clear project search</span></li>
-                </ul>
+                <div class="availability-status">
+                    <span class="status-dot"></span>
+                    Open to opportunities
+                </div>
+
+                <div class="availability-content">
+
+                    <div>
+                        <h4>Availability</h4>
+                        <p>
+                            Interested in internships, junior developer
+                            opportunities, and selected web development projects.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h4>Current Focus</h4>
+                        <ul>
+                            <li>Frontend development</li>
+                            <li>JavaScript and API integration</li>
+                            <li>Python and backend development</li>
+                            <li>Responsive and accessible websites</li>
+                        </ul>
+                    </div>
+
+                </div>
+
+                <a href="#contact" class="feature-button availability-contact">
+                    Let's connect →
+                </a>
 
             </article>
 
@@ -767,33 +751,6 @@
                     </form>
 
                 </div>
-
-            </article>
-
-
-            <!-- VISITOR CHALLENGE -->
-
-            <article class="feature-panel challenge-panel">
-
-                <p class="eyebrow">A LITTLE CHALLENGE</p>
-
-                <h3>Can you spot the hidden detail?</h3>
-
-                <p>Which language gives this portfolio its interactive behavior?</p>
-
-                <div class="challenge-options">
-
-                    <button type="button" data-answer="html">HTML</button>
-
-                    <button type="button" data-answer="css">CSS</button>
-
-                    <button type="button" data-answer="javascript">JavaScript</button>
-
-                </div>
-
-                <p id="challenge-feedback" class="feature-result" aria-live="polite">
-                    Choose an answer to reveal a bonus fact.
-                </p>
 
             </article>
 
@@ -873,18 +830,20 @@
 
     </section>
 
+
     <!-- AUTOMATIC GITHUB PROJECTS -->
-<div class="github-projects-section">
 
-    <h3>More Projects from GitHub</h3>
+    <div class="github-projects-section">
 
-    <p>Explore my latest projects directly from GitHub.</p>
+        <h3>More Projects from GitHub</h3>
 
-    <div id="github-projects" class="github-projects-grid">
-        <p>Loading my GitHub projects...</p>
+        <p>Explore my latest projects directly from GitHub.</p>
+
+        <div id="github-projects" class="github-projects-grid">
+            <p>Loading my GitHub projects...</p>
+        </div>
+
     </div>
-
-</div>
 
 
     <!-- =================================
