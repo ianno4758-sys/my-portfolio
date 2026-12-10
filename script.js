@@ -1058,3 +1058,74 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 });
+
+// =====================================
+// AUTOMATIC GITHUB PROJECT INTEGRATION
+// =====================================
+
+async function loadGitHubProjects() {
+    const projectsContainer = document.getElementById("github-projects");
+
+    if (!projectsContainer) return;
+
+    const username = "ianno4758-sys";
+
+    const apiURL = `https://api.github.com/users/${username}/repos?sort=updated&per_page=6`;
+
+    try {
+        const response = await fetch(apiURL);
+
+        if (!response.ok) {
+            throw new Error("Unable to fetch GitHub repositories.");
+        }
+
+        const repositories = await response.json();
+
+        projectsContainer.innerHTML = "";
+
+        if (repositories.length === 0) {
+            projectsContainer.innerHTML =
+                '<p class="github-loading">No public projects found yet.</p>';
+            return;
+        }
+
+        repositories.forEach(repo => {
+            const card = document.createElement("div");
+            card.className = "github-project-card";
+
+            const title = document.createElement("h4");
+            title.textContent = repo.name;
+
+            const description = document.createElement("p");
+            description.textContent =
+                repo.description || "No description available yet.";
+
+            const meta = document.createElement("div");
+            meta.className = "github-project-meta";
+            meta.textContent =
+                `Language: ${repo.language || "Not specified"} | ⭐ ${repo.stargazers_count} | Forks: ${repo.forks_count}`;
+
+            const link = document.createElement("a");
+            link.href = repo.html_url;
+            link.textContent = "View on GitHub";
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+
+            card.appendChild(title);
+            card.appendChild(description);
+            card.appendChild(meta);
+            card.appendChild(link);
+
+            projectsContainer.appendChild(card);
+        });
+
+    } catch (error) {
+        console.error("GitHub error:", error);
+
+        projectsContainer.innerHTML =
+            '<p class="github-error">Unable to load projects. Please try again later.</p>';
+    }
+}
+
+// Load projects when the page is ready
+loadGitHubProjects();
