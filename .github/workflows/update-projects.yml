@@ -1,0 +1,61 @@
+name: Update GitHub Projects
+
+on:
+  push:
+    branches:
+      - main
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-projects:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch GitHub projects
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require("fs");
+
+            const repos = await github.paginate(
+              github.rest.repos.listForUser,
+              {
+                username: "ianno4758-sys",
+                sort: "updated",
+                per_page: 100,
+                type: "owner"
+              }
+            );
+
+            const projects = repos
+              .filter(repo => !repo.private)
+              .slice(0, 6)
+              .map(repo => ({
+                name: repo.name,
+                description: repo.description,
+                language: repo.language,
+                stars: repo.stargazers_count,
+                forks: repo.forks_count,
+                url: repo.html_url
+              }));
+
+            fs.writeFileSync(
+              "github-projects.json",
+              JSON.stringify(projects, null, 2)
+            );
+
+      - name: Save updated projects
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add github-projects.json
+          git diff --cached --quiet || git commit -m "Update GitHub projects"
+          git push

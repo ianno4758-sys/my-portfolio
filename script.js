@@ -1059,6 +1059,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 });
 
+```javascript
 // =====================================
 // AUTOMATIC GITHUB PROJECT INTEGRATION
 // =====================================
@@ -1068,15 +1069,11 @@ async function loadGitHubProjects() {
 
     if (!projectsContainer) return;
 
-    const username = "ianno4758-sys";
-
-    const apiURL = `https://api.github.com/users/${username}/repos?sort=updated&per_page=6`;
-
     try {
-        const response = await fetch(apiURL);
+        const response = await fetch("./github-projects.json");
 
         if (!response.ok) {
-            throw new Error("Unable to fetch GitHub repositories.");
+            throw new Error("Unable to load project data.");
         }
 
         const repositories = await response.json();
@@ -1084,8 +1081,7 @@ async function loadGitHubProjects() {
         projectsContainer.innerHTML = "";
 
         if (repositories.length === 0) {
-            projectsContainer.innerHTML =
-                '<p class="github-loading">No public projects found yet.</p>';
+            projectsContainer.textContent = "No public projects found yet.";
             return;
         }
 
@@ -1103,10 +1099,10 @@ async function loadGitHubProjects() {
             const meta = document.createElement("div");
             meta.className = "github-project-meta";
             meta.textContent =
-                `Language: ${repo.language || "Not specified"} | ⭐ ${repo.stargazers_count} | Forks: ${repo.forks_count}`;
+                `Language: ${repo.language || "Not specified"} | ⭐ ${repo.stars} | Forks: ${repo.forks}`;
 
             const link = document.createElement("a");
-            link.href = repo.html_url;
+            link.href = repo.url;
             link.textContent = "View on GitHub";
             link.target = "_blank";
             link.rel = "noopener noreferrer";
@@ -1127,5 +1123,5 @@ async function loadGitHubProjects() {
     }
 }
 
-// Load projects when the page is ready
 loadGitHubProjects();
+```
