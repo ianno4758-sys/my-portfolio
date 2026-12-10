@@ -1,0 +1,1225 @@
+/* =========================================
+   1. GLOBAL STYLES
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --background: #0d1117;
+    --surface: #161b22;
+    --surface-light: #21262d;
+    --text: #e6edf3;
+    --muted: #aab4c0;
+    --accent: #ff9d45;
+    --accent-hover: #ff7b00;
+    --border: #30363d;
+    --shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.7;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+a:hover {
+    color: var(--accent-hover);
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+section {
+    padding: 90px 8%;
+    scroll-margin-top: 90px;
+}
+
+section h2 {
+    text-align: center;
+    font-size: 2.3rem;
+    margin-bottom: 35px;
+    color: var(--accent);
+}
+
+
+/* =========================================
+   2. HEADER AND NAVIGATION
+========================================= */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: rgba(13, 17, 23, 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+}
+
+header h2 {
+    color: var(--accent);
+    font-size: 1.3rem;
+    margin: 0;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: var(--text);
+    font-weight: bold;
+    font-size: 0.95rem;
+}
+
+nav a:hover {
+    color: var(--accent);
+}
+
+
+/* =========================================
+   3. THEME TOGGLE
+========================================= */
+
+#theme-toggle {
+    position: fixed;
+    top: 90px;
+    right: 20px;
+    z-index: 999;
+    padding: 10px 15px;
+    border: 1px solid var(--accent);
+    border-radius: 25px;
+    background: var(--surface);
+    color: var(--text);
+    font-weight: bold;
+    box-shadow: var(--shadow);
+    transition: 0.3s ease;
+}
+
+#theme-toggle:hover {
+    background: var(--accent);
+    color: #111;
+    transform: translateY(-2px);
+}
+
+
+/* =========================================
+   4. HOME / HERO SECTION
+========================================= */
+
+#home {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+    text-align: left;
+    flex-wrap: wrap;
+}
+
+.profile-photo {
+    width: 270px;
+    height: 270px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid var(--accent);
+    box-shadow: 0 0 35px rgba(255, 157, 69, 0.25);
+    animation: floatPhoto 4s ease-in-out infinite;
+}
+
+.hero-text {
+    max-width: 600px;
+}
+
+.hero-text h1 {
+    font-size: 2.8rem;
+    line-height: 1.25;
+    margin-bottom: 15px;
+}
+
+.hero-text h1 span {
+    color: var(--accent);
+}
+
+.hero-text h2 {
+    font-size: 1.7rem;
+    margin-bottom: 15px;
+    color: var(--accent);
+    text-align: left;
+}
+
+.hero-text p {
+    color: var(--muted);
+    margin-bottom: 18px;
+}
+
+.hero-text .tagline {
+    font-size: 1.2rem;
+    color: var(--text);
+}
+
+.hero-text > a {
+    display: inline-block;
+    padding: 12px 25px;
+    margin-top: 10px;
+    background: var(--accent);
+    color: #111;
+    font-weight: bold;
+    border-radius: 7px;
+}
+
+.hero-text > a:hover {
+    background: var(--accent-hover);
+    transform: translateY(-3px);
+}
+
+.cursor {
+    animation: blink 0.8s infinite;
+}
+
+
+/* =========================================
+   5. LOADING SCREEN
+========================================= */
+
+#page-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #0d1117;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+#page-loader.loader-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.loader-content {
+    width: min(85%, 350px);
+    text-align: center;
+}
+
+.loader-logo {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: white;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+.loader-logo span {
+    color: var(--accent);
+}
+
+.loader-ring {
+    width: 65px;
+    height: 65px;
+    border: 5px solid #30363d;
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    margin: 0 auto 25px;
+    animation: spin 1s linear infinite;
+}
+
+.loader-content h2 {
+    color: white;
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+}
+
+.loader-content p {
+    color: #aab4c0;
+}
+
+.loader-progress {
+    height: 7px;
+    background: #30363d;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 20px 0 10px;
+}
+
+#loader-progress-bar {
+    width: 0%;
+    height: 100%;
+    background: var(--accent);
+    border-radius: 20px;
+    transition: width 0.1s linear;
+}
+
+#loader-percentage {
+    color: var(--accent);
+    font-weight: bold;
+}
+
+
+/* =========================================
+   6. SKILLS SECTION
+========================================= */
+
+#skills {
+    background: var(--surface);
+}
+
+.skills-intro {
+    text-align: center;
+    color: var(--muted);
+    max-width: 700px;
+    margin: -15px auto 30px;
+}
+
+.skills-search {
+    max-width: 600px;
+    margin: 0 auto 25px;
+}
+
+.skills-search input {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--background);
+    color: var(--text);
+    outline: none;
+}
+
+.skills-search input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(255, 157, 69, 0.15);
+}
+
+#no-skills-found {
+    text-align: center;
+    color: var(--accent);
+    margin-bottom: 20px;
+}
+
+.skill-filters {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 35px;
+}
+
+.filter-btn {
+    padding: 9px 20px;
+    background: var(--surface-light);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    transition: 0.3s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: var(--accent);
+    color: #111;
+    border-color: var(--accent);
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.skill-card {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.skill-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+}
+
+.skill-card summary {
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 22px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.skill-card summary::-webkit-details-marker {
+    display: none;
+}
+
+.skill-card summary::after {
+    content: "+";
+    color: var(--accent);
+    font-size: 1.3rem;
+}
+
+.skill-card[open] summary::after {
+    content: "−";
+}
+
+.skill-percentage,
+.skill-level {
+    color: var(--accent);
+    font-size: 0.9rem;
+}
+
+.skill-details {
+    padding: 0 22px 22px;
+    animation: fadeIn 0.3s ease;
+}
+
+.skill-bar {
+    height: 8px;
+    background: var(--surface-light);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 18px;
+}
+
+.skill-progress {
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), #ffcf70);
+    border-radius: 20px;
+    transition: width 1.5s ease;
+}
+
+.skill-tags,
+.project-tags,
+.toolkit-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.skill-tags span,
+.project-tags span,
+.toolkit-tags span {
+    background: rgba(255, 157, 69, 0.12);
+    color: var(--accent);
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+}
+
+
+/* =========================================
+   7. PROJECTS SECTION
+========================================= */
+
+#projects {
+    background: var(--background);
+}
+
+.project-search {
+    max-width: 550px;
+    margin: 0 auto 30px;
+}
+
+.project-search label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.project-search input {
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    outline: none;
+}
+
+.project-search input:focus {
+    border-color: var(--accent);
+}
+
+.projects-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 380px));
+    justify-content: center;
+    gap: 25px;
+}
+
+.project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--accent);
+}
+
+.project-card.project-highlight {
+    border-color: var(--accent);
+    box-shadow: 0 0 25px rgba(255, 157, 69, 0.25);
+}
+
+.project-image {
+    height: 170px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #202c3a, #3b2a1e);
+}
+
+.project-image span {
+    font-size: 4rem;
+}
+
+.project-content {
+    padding: 22px;
+}
+
+.project-content h3 {
+    color: var(--accent);
+    margin-bottom: 12px;
+}
+
+.project-content p {
+    color: var(--muted);
+    margin-bottom: 18px;
+}
+
+.project-tags {
+    margin-bottom: 20px;
+}
+
+.project-links {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    font-weight: bold;
+}
+
+
+/* =========================================
+   8. PROJECT INTERACTIVE FEATURES
+========================================= */
+
+.project-extras {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 22px;
+    margin-top: 45px;
+}
+
+.feature-panel {
+    background: var(--surface);
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.feature-panel:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+}
+
+.feature-panel h3 {
+    margin-bottom: 12px;
+    color: var(--text);
+}
+
+.feature-panel p {
+    color: var(--muted);
+    margin-bottom: 14px;
+}
+
+.eyebrow {
+    color: var(--accent) !important;
+    font-size: 0.75rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.feature-button {
+    padding: 11px 17px;
+    border: none;
+    border-radius: 7px;
+    background: var(--accent);
+    color: #111;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.feature-button:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+}
+
+.feature-result {
+    margin-top: 15px;
+    color: var(--accent) !important;
+    font-size: 0.95rem;
+}
+
+
+/* =========================================
+   9. CASE STUDY
+========================================= */
+
+.case-tabs {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin: 18px 0;
+}
+
+.case-tab {
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--background);
+    color: var(--text);
+    font-size: 0.85rem;
+}
+
+.case-tab.active,
+.case-tab:hover {
+    background: var(--accent);
+    color: #111;
+    border-color: var(--accent);
+}
+
+.case-content {
+    padding: 17px;
+    background: var(--background);
+    border-left: 3px solid var(--accent);
+    border-radius: 5px;
+    color: var(--muted);
+    min-height: 105px;
+}
+
+
+/* =========================================
+   10. COLOR PALETTE PLAYGROUND
+========================================= */
+
+.palette-swatches {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 7px;
+    margin: 20px 0;
+}
+
+.swatch {
+    height: 100px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--swatch);
+    display: flex;
+    align-items: end;
+    justify-content: center;
+    padding: 5px;
+    overflow: hidden;
+    transition: transform 0.2s ease;
+}
+
+.swatch:hover {
+    transform: scale(1.05);
+}
+
+.swatch span {
+    background: rgba(0, 0, 0, 0.65);
+    color: white;
+    font-size: 0.65rem;
+    padding: 3px;
+    border-radius: 3px;
+    word-break: break-all;
+}
+
+.small-note {
+    font-size: 0.8rem;
+    margin-top: 12px;
+}
+
+
+/* =========================================
+   11. NOW BUILDING
+========================================= */
+
+.build-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 12px;
+    background: rgba(63, 185, 80, 0.12);
+    border: 1px solid rgba(63, 185, 80, 0.3);
+    border-radius: 25px;
+    color: #3fb950;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    background: #3fb950;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #3fb950;
+    animation: pulse 1.5s infinite;
+}
+
+
+/* =========================================
+   12. CHANGELOG TIMELINE
+========================================= */
+
+.timeline {
+    list-style: none;
+    padding-left: 18px;
+    border-left: 2px solid var(--accent);
+}
+
+.timeline li {
+    position: relative;
+    padding: 0 0 22px 15px;
+}
+
+.timeline li:last-child {
+    padding-bottom: 0;
+}
+
+.timeline li::before {
+    content: "";
+    position: absolute;
+    left: -24px;
+    top: 7px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+.timeline strong {
+    display: block;
+    color: var(--accent);
+    margin-bottom: 5px;
+}
+
+.timeline span {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+
+/* =========================================
+   13. KEYBOARD SHORTCUTS
+========================================= */
+
+.shortcut-list {
+    list-style: none;
+}
+
+.shortcut-list li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 14px 0;
+    color: var(--muted);
+}
+
+kbd {
+    min-width: 35px;
+    padding: 5px 10px;
+    text-align: center;
+    background: var(--background);
+    color: var(--accent);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    box-shadow: 0 2px 0 var(--border);
+    font-family: monospace;
+    font-weight: bold;
+}
+
+
+/* =========================================
+   14. TERMINAL
+========================================= */
+
+.terminal-window {
+    background: #080b10;
+    color: #3fb950;
+    border-radius: 8px;
+    padding: 16px;
+    font-family: monospace;
+    min-height: 170px;
+}
+
+.terminal-output {
+    min-height: 95px;
+    max-height: 160px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 0.85rem;
+    margin-bottom: 15px;
+}
+
+.terminal-form {
+    display: flex;
+    gap: 7px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.terminal-form label {
+    color: #3fb950;
+    font-size: 0.8rem;
+}
+
+.terminal-form input {
+    flex: 1;
+    min-width: 80px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #3fb950;
+    color: white;
+    outline: none;
+    padding: 5px;
+}
+
+.terminal-form button {
+    background: #3fb950;
+    color: #080b10;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+
+/* =========================================
+   15. VISITOR CHALLENGE
+========================================= */
+
+.challenge-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.challenge-options button {
+    padding: 9px 13px;
+    background: var(--background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.challenge-options button:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+
+/* =========================================
+   16. GUESTBOOK
+========================================= */
+
+.guestbook-form {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.guestbook-form label {
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.guestbook-form input,
+.guestbook-form textarea {
+    width: 100%;
+    padding: 11px;
+    background: var(--background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    outline: none;
+    resize: vertical;
+}
+
+.guestbook-form input:focus,
+.guestbook-form textarea:focus {
+    border-color: var(--accent);
+}
+
+.guestbook-entries {
+    list-style: none;
+    margin-top: 18px;
+}
+
+.guestbook-entries li {
+    background: var(--background);
+    border-left: 3px solid var(--accent);
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    overflow-wrap: anywhere;
+}
+
+.guestbook-entries strong {
+    display: block;
+    color: var(--accent);
+    font-size: 0.85rem;
+}
+
+.guestbook-entries span {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+
+/* =========================================
+   17. ABOUT SECTION
+========================================= */
+
+#about {
+    background: var(--surface);
+}
+
+#about p {
+    max-width: 850px;
+    margin: 0 auto;
+    text-align: center;
+    color: var(--muted);
+    font-size: 1.05rem;
+}
+
+
+/* =========================================
+   18. CONTACT SECTION
+========================================= */
+
+#contact {
+    text-align: center;
+}
+
+#contact > p {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+.contact-info {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    max-width: 600px;
+    padding: 25px;
+    margin: 0 auto;
+}
+
+.contact-info p {
+    margin: 12px 0;
+}
+
+
+/* =========================================
+   19. FOOTER
+========================================= */
+
+footer {
+    padding: 30px 8%;
+    text-align: center;
+    background: #080b10;
+    color: #aab4c0;
+    border-top: 1px solid var(--border);
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+
+/* =========================================
+   20. BACK TO TOP
+========================================= */
+
+#back-to-top {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 999;
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #111;
+    font-size: 1.5rem;
+    font-weight: bold;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+    transition: 0.3s ease;
+}
+
+#back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+#back-to-top:hover {
+    background: var(--accent-hover);
+}
+
+
+/* =========================================
+   21. SCROLL REVEAL
+========================================= */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* =========================================
+   22. LIGHT MODE
+========================================= */
+
+body.light-mode {
+    --background: #f5f7fa;
+    --surface: #ffffff;
+    --surface-light: #e9edf2;
+    --text: #202733;
+    --muted: #586575;
+    --accent: #b85c00;
+    --accent-hover: #914700;
+    --border: #d6dce4;
+    --shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+body.light-mode header {
+    background: rgba(255, 255, 255, 0.95);
+}
+
+body.light-mode #theme-toggle {
+    background: white;
+    color: #202733;
+}
+
+body.light-mode .project-image {
+    background: linear-gradient(135deg, #e8edf4, #f6dfc9);
+}
+
+body.light-mode .swatch span {
+    background: rgba(0, 0, 0, 0.75);
+    color: white;
+}
+
+body.light-mode .build-status {
+    color: #187b35;
+    background: #e1f5e7;
+    border-color: #a8dfb7;
+}
+
+body.light-mode .status-dot {
+    background: #187b35;
+    box-shadow: 0 0 10px #187b35;
+}
+
+body.light-mode footer {
+    background: #e9edf2;
+    color: #586575;
+}
+
+
+/* =========================================
+   23. ANIMATIONS
+========================================= */
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes floatPhoto {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    50% {
+        opacity: 0.45;
+        transform: scale(0.85);
+    }
+}
+
+
+/* =========================================
+   24. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    #home {
+        text-align: center;
+        padding-top: 120px;
+    }
+
+    .hero-text h2 {
+        text-align: center;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    section {
+        padding: 70px 5%;
+    }
+
+    section h2 {
+        font-size: 1.8rem;
+    }
+
+    header h2 {
+        font-size: 1.05rem;
+    }
+
+    nav {
+        gap: 10px;
+    }
+
+    nav a {
+        font-size: 0.82rem;
+    }
+
+    #theme-toggle {
+        top: auto;
+        bottom: 85px;
+        right: 15px;
+        font-size: 0.8rem;
+        padding: 8px 11px;
+    }
+
+    .profile-photo {
+        width: 210px;
+        height: 210px;
+    }
+
+    .hero-text h1 {
+        font-size: 2rem;
+    }
+
+    .hero-text h2 {
+        font-size: 1.35rem;
+    }
+
+    .skills-grid,
+    .project-extras {
+        grid-template-columns: 1fr;
+    }
+
+    .palette-swatches {
+        gap: 4px;
+    }
+
+    .swatch {
+        height: 75px;
+        padding: 3px;
+    }
+
+    .swatch span {
+        font-size: 0.55rem;
+    }
+
+    .projects-container {
+        grid-template-columns: 1fr;
+    }
+
+    #back-to-top {
+        bottom: 20px;
+        right: 15px;
+    }
+
+}

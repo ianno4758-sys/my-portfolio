@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ian Njuguna Mbiyu | Web Developer</title>
+
+    <meta name="description" content="Ian Njuguna Mbiyu's personal portfolio showcasing web development skills, projects and journey towards full-stack development.">
+
+    <meta name="theme-color" content="#0d1117">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =================================
+         PORTFOLIO LOADING SCREEN
+    ================================== -->
+
+    <div id="page-loader">
+
+        <div class="loader-content">
+
+            <div class="loader-logo">IAN<span>.</span></div>
+
+            <div class="loader-ring"></div>
+
+            <h2>Building Something Amazing</h2>
+
+            <p>Preparing your experience...</p>
+
+            <div class="loader-progress">
+                <div id="loader-progress-bar"></div>
+            </div>
+
+            <div id="loader-percentage">0%</div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================
+         BACK TO TOP BUTTON
+    ================================== -->
+
+    <button id="back-to-top" title="Back to top" aria-label="Back to top">
+        ↑
+    </button>
+
+
+    <!-- =================================
+         HEADER AND NAVIGATION
+    ================================== -->
+
+    <header>
+
+        <h2>IAN NJUGUNA MBIYU</h2>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+    </header>
+
+
+    <!-- THEME TOGGLE -->
+
+    <button id="theme-toggle">☀️ Light Mode</button>
+
+
+    <!-- =================================
+         HOME SECTION
+    ================================== -->
+
+    <section id="home">
+
+        <img
+            src="ian. jpg/ian.jpg"
+            alt="Ian Njuguna"
+            class="profile-photo"
+        >
+
+        <div class="hero-text">
+
+            <h1>
+                Hello, I'm <span>Ian Njuguna Mbiyu</span>
+            </h1>
+
+            <h2>
+                <span id="typing"></span><span class="cursor">|</span>
+            </h2>
+
+            <p class="tagline">
+                Turning ideas into digital experiences.
+            </p>
+
+            <p>
+                Building beautiful, functional and
+                user-friendly digital experiences.
+            </p>
+
+            <a href="#projects">Explore My Work</a>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         SKILLS SECTION
+    ================================== -->
+
+    <section id="skills">
+
+        <h2>Technical Skills</h2>
+
+        <p class="skills-intro">
+            Technologies, tools and frameworks I'm learning
+            and using on my journey towards full-stack development.
+        </p>
+
+
+        <!-- SKILLS SEARCH -->
+
+        <div class="skills-search">
+
+            <input
+                type="text"
+                id="skill-search"
+                placeholder="🔍 Search skills, tools or technologies..."
+                aria-label="Search skills"
+            >
+
+        </div>
+
+
+        <!-- NO RESULTS MESSAGE -->
+
+        <p id="no-skills-found" style="display: none;">
+            No matching skills found. Try another search!
+        </p>
+
+
+        <!-- SKILL CATEGORY FILTERS -->
+
+        <div class="skill-filters">
+
+            <button class="filter-btn active" data-filter="all">
+                All
+            </button>
+
+            <button class="filter-btn" data-filter="frontend">
+                Frontend
+            </button>
+
+            <button class="filter-btn" data-filter="backend">
+                Backend
+            </button>
+
+            <button class="filter-btn" data-filter="tools">
+                Tools
+            </button>
+
+            <button class="filter-btn" data-filter="practices">
+                Practices
+            </button>
+
+        </div>
+
+
+        <!-- SKILLS GRID -->
+
+        <div class="skills-grid">
+
+
+            <!-- HTML -->
+
+            <details class="skill-card">
+
+                <summary>
+                    <span>🌐 HTML</span>
+                    <span class="skill-percentage" data-target="85">85%</span>
+                </summary>
+
+                <div class="skill-details">
+
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-level="85"></div>
+                    </div>
+
+                    <div class="skill-tags">
+                        <span>HTML5</span>
+                        <span>Semantic HTML</span>
+                        <span>Forms</span>
+                        <span>Accessibility</span>
+                        <span>SEO Basics</span>
+                    </div>
+
+                </div>
+
+            </details>
+
+
+            <!-- CSS -->
+
+            <details class="skill-card">
+
+                <summary>
+                    <span>🎨 CSS</span>
+                    <span class="skill-percentage" data-target="75">75%</span>
+                </summary>
+
+                <div class="skill-details">
+
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-level="75"></div>
+                    </div>
+
+                    <div class="skill-tags">
+                        <span>CSS3</span>
+                        <span>Flexbox</span>
+                        <span>CSS Grid</span>
+                        <span>Animations</span>
+                        <span>Responsive Design</span>
+                        <span>Bootstrap</span>
+                        <span>Tailwind CSS</span>
+                        <span>Sass</span>
+                    </div>
+
+                </div>
+
+            </details>
+
+
+            <!-- JAVASCRIPT -->
+
+            <details class="skill-card">
+
+                <summary>
+                    <span>⚡ JavaScript</span>
+                    <span class="skill-percentage" data-target="60">60%</span>
+                </summary>
+
+                <div class="skill-details">
+
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-level="60"></div>
+                    </div>
+
+                    <div class="skill-tags">
+                        <span>ES6+</span>
+                        <span>DOM Manipulation</span>
+                        <span>Events</span>
+                        <span>Fetch API</span>
+                        <span>JSON</span>
+                        <span>Promises</span>
+                        <span>Async/Await</span>
+                        <span>TypeScript</span>
+                    </div>
+
+                </div>
+
+            </details>
+
+
+            <!-- FRONTEND FRAMEWORKS -->
+
+            <details class="skill-card">
+
+                <summary>
+                    <span>⚛️ Frontend Frameworks</span>
+                    <span class="skill-percentage" data-target="75">75%</span>
+                </summary>
+
+                <div class="skill-details">
+
+                    <div class="skill-tags">
+                        <span>React</span>
+                        <span>Next.js</span>
+                        <span>Vue.js</span>
+                        <span>Angular</span>
+                    </div>
+
+                </div>
+
+            </details>
+
+
+            <!-- PYTHON -->
+
+            <details class="skill-card">
+
+                <summary>
+                    <span>🐍 Python</span>
+                    <span class="skill-percentage" data-target="50">50%</span>
+                </summary>
+
+                <div class="skill-details">
+
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-level="50"></div>
+                    </div>
+
+                    <div class="skill-tags">
+                        <span>Core Python</span>
+                        <span>OOP</span>
+                        <span>Functions</span>
+                        <span>Modules</span>
+                        <span>File Handling</span>
+                        <span>Virtual Environments</span>
+                    </div>
+
+                </div>
+
+            </details>
+
+
+            <!-- PYTHON LIBRARIES -->
+
+            <details class="skill-card">
+
+                <summary>
+                    <span>📚 Python Libraries</span>
+                    <span class="skill-percentage" data-target="65">65%</span>
+                </summary>
+
+                <div class="skill-details">
+
+                    <div class="skill-tags">
+                        <span>NumPy</span>
+                        <span>Pandas</span>
+                        <span>Matplotlib</span>
+                        <span>Requests</span>
+                        <span>BeautifulSoup</span>
+                    </div>
+
+                </div>
+
+            </details>
+
+
+            <!-- BACKEND DEVELOPMENT -->
+
+            <details class="skill-card">
+
+                <summary>
+                    <span>⚙️ Backend Development</span>
+                    <span class="skill-percentage" data-target="65">65%</span>
+                </summary>
+
+                <div class="skill-details">
+
+                    <div class="skill-tags">
+                        <span>Node.js</span>
+                        <span>Express.js</span>
+                        <span>Django</span>
+                        <span>Flask</span>
+                        <span>REST APIs</span>
+                        <span>Authentication</span>
+                    </div>
+
+                </div>
+
+            </details>
+
+
+            <!-- DATABASES -->
+
+            <details class="skill-card">
+
+                <summary>
+                    <span>🗄️ Databases</span>
+                    <span class="skill-percentage" data-target="70">70%</span>
+                </summary>
+
+                <div class="skill-details">
+
+                    <div class="skill-tags">
+                        <span>MySQL</span>
+                        <span>PostgreSQL</span>
+                        <span>SQLite</span>
+                        <span>MongoDB</span>
+                        <span>Firebase</span>
+                        <span>SQL</span>
+                    </div>
+
+                </div>
+
+            </details>
+
+
+            <!-- VERSION CONTROL -->
+
+            <details class="skill-card">
+
+                <summary>
+                    <span>🔀 Version Control</span>
+                    <span class="skill-percentage" data-target="55">55%</span>
+                </summary>
+
+                <div class="skill-details">
+
+                    <div class="skill-tags">
+                        <span>Git</span>
+                        <span>GitHub</span>
+                        <span>Branching</span>
+                        <span>Merging</span>
+                        <span>Pull Requests</span>
+                    </div>
+
+                </div>
+
+            </details>
+
+
+            <!-- DEVELOPMENT TOOLS -->
+
+            <details class="skill-card">
+
+                <summary>
+                    <span>🛠️ Development Tools</span>
+                    <span class="skill-level">Learning</span>
+                </summary>
+
+                <div class="skill-details">
+
+                    <div class="skill-tags">
+                        <span>VS Code</span>
+                        <span>Chrome DevTools</span>
+                        <span>npm</span>
+                        <span>Vite</span>
+                        <span>Postman</span>
+                        <span>Command Line</span>
+                    </div>
+
+                </div>
+
+            </details>
+
+
+            <!-- DEPLOYMENT -->
+
+            <details class="skill-card">
+
+                <summary>
+                    <span>🚀 Deployment & Hosting</span>
+                    <span class="skill-level">Learning</span>
+                </summary>
+
+                <div class="skill-details">
+
+                    <div class="skill-tags">
+                        <span>GitHub Pages</span>
+                        <span>Netlify</span>
+                        <span>Vercel</span>
+                        <span>Render</span>
+                    </div>
+
+                </div>
+
+            </details>
+
+
+            <!-- DEVELOPMENT PRACTICES -->
+
+            <details class="skill-card">
+
+                <summary>
+                    <span>🧠 Development Practices</span>
+                    <span class="skill-level">Learning</span>
+                </summary>
+
+                <div class="skill-details">
+
+                    <div class="skill-tags">
+                        <span>Problem Solving</span>
+                        <span>Debugging</span>
+                        <span>Clean Code</span>
+                        <span>API Integration</span>
+                        <span>Responsive Development</span>
+                        <span>Accessibility</span>
+                    </div>
+
+                </div>
+
+            </details>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         PROJECTS SECTION
+    ================================== -->
+
+    <section id="projects">
+
+        <h2>My Projects</h2>
+
+        <div class="project-search">
+            <label for="project-search">Find a project</label>
+            <input id="project-search" type="search" placeholder="Search projects..." aria-label="Search projects">
+        </div>
+
+        <div class="projects-container">
+
+            <div class="project-card" data-project-name="my personal portfolio">
+
+                <div class="project-image">
+                    <span>💻</span>
+                </div>
+
+                <div class="project-content">
+
+                    <h3>My Personal Portfolio</h3>
+
+                    <p>
+                        A responsive personal portfolio showcasing my
+                        development skills, projects and journey into
+                        full-stack development.
+                    </p>
+
+                    <div class="project-tags">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                    </div>
+
+                    <div class="project-links">
+
+                        <a
+                            href="https://ianno4758-sys.github.io/my-portfolio/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Live Demo ↗
+                        </a>
+
+                        <a
+                            href="https://github.com/ianno4758-sys/my-portfolio"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            GitHub ↗
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PROJECT DISCOVERY -->
+        <div class="project-extras">
+
+            <article class="feature-panel pick-panel">
+
+                <p class="eyebrow">PROJECT SPOTLIGHT</p>
+
+                <h3>Not sure where to start?</h3>
+
+                <p>Let the portfolio pick a project to explore.</p>
+
+                <button type="button" class="feature-button" id="pick-project-btn">
+                    🎲 Pick my next project
+                </button>
+
+                <p id="project-pick-result" class="feature-result" aria-live="polite">
+                    Your project spotlight will appear here.
+                </p>
+
+            </article>
+
+
+            <!-- INTERACTIVE CASE STUDY -->
+
+            <article class="feature-panel case-study">
+
+                <p class="eyebrow">BEHIND THE BUILD</p>
+
+                <h3>Portfolio case study</h3>
+
+                <div class="case-tabs" role="tablist" aria-label="Case study chapters">
+
+                    <button type="button" class="case-tab active" data-case="problem" role="tab" aria-selected="true">
+                        The problem
+                    </button>
+
+                    <button type="button" class="case-tab" data-case="approach" role="tab" aria-selected="false">
+                        My approach
+                    </button>
+
+                    <button type="button" class="case-tab" data-case="result" role="tab" aria-selected="false">
+                        The result
+                    </button>
+
+                </div>
+
+                <div id="case-study-content" class="case-content" role="tabpanel" aria-live="polite">
+                    I wanted one place to introduce myself, show what I was learning, and make it easy for people to contact me.
+                </div>
+
+            </article>
+
+
+            <!-- MINI PLAYGROUND -->
+
+            <article class="feature-panel playground">
+
+                <p class="eyebrow">MINI PLAYGROUND</p>
+
+                <h3>Random color palette</h3>
+
+                <p>Generate a fresh set of colors and copy any hex code.</p>
+
+                <div id="palette-swatches" class="palette-swatches" aria-live="polite">
+
+                    <button type="button" class="swatch" data-color="#FF9D45" style="--swatch:#FF9D45">
+                        <span>#FF9D45</span>
+                    </button>
+
+                    <button type="button" class="swatch" data-color="#243B53" style="--swatch:#243B53">
+                        <span>#243B53</span>
+                    </button>
+
+                    <button type="button" class="swatch" data-color="#3FB950" style="--swatch:#3FB950">
+                        <span>#3FB950</span>
+                    </button>
+
+                    <button type="button" class="swatch" data-color="#58A6FF" style="--swatch:#58A6FF">
+                        <span>#58A6FF</span>
+                    </button>
+
+                    <button type="button" class="swatch" data-color="#F4EBD0" style="--swatch:#F4EBD0">
+                        <span>#F4EBD0</span>
+                    </button>
+
+                </div>
+
+                <button type="button" class="feature-button" id="generate-palette">
+                    🎨 Generate palette
+                </button>
+
+                <p id="palette-message" class="small-note" aria-live="polite">
+                    Tap a color to copy its hex code.
+                </p>
+
+            </article>
+
+
+            <!-- CURRENT WORK -->
+
+            <article class="feature-panel now-building">
+
+                <p class="eyebrow">RIGHT NOW</p>
+
+                <h3>Now building</h3>
+
+                <p><strong>My developer portfolio</strong></p>
+
+                <p>
+                    Improving the experience with interactive project stories,
+                    small JavaScript experiments, and responsive details.
+                </p>
+
+                <div class="build-status">
+                    <span class="status-dot"></span>
+                    In progress · Learning by building
+                </div>
+
+            </article>
+
+
+            <!-- PROJECT CHANGELOG -->
+
+            <article class="feature-panel changelog">
+
+                <p class="eyebrow">ITERATION LOG</p>
+
+                <h3>Portfolio changelog</h3>
+
+                <ol class="timeline">
+
+                    <li>
+                        <strong>First version</strong>
+                        <span>Created the page structure and introduced the portfolio.</span>
+                    </li>
+
+                    <li>
+                        <strong>Visual upgrade</strong>
+                        <span>Added the dark theme, orange accents, and responsive project cards.</span>
+                    </li>
+
+                    <li>
+                        <strong>Interaction pass</strong>
+                        <span>Added theme switching, skill filters, animations, and a loading screen.</span>
+                    </li>
+
+                    <li>
+                        <strong>Current lesson</strong>
+                        <span>Testing each feature carefully matters: a small HTML placement mistake can affect the whole page.</span>
+                    </li>
+
+                </ol>
+
+            </article>
+
+
+            <!-- KEYBOARD SHORTCUTS -->
+
+            <article class="feature-panel shortcuts-panel">
+
+                <p class="eyebrow">POWER USER CORNER</p>
+
+                <h3>Keyboard shortcuts</h3>
+
+                <ul class="shortcut-list">
+                    <li><kbd>/</kbd><span>Focus project search</span></li>
+                    <li><kbd>T</kbd><span>Toggle dark / light theme</span></li>
+                    <li><kbd>Esc</kbd><span>Clear project search</span></li>
+                </ul>
+
+            </article>
+
+
+            <!-- TERMINAL EASTER EGG -->
+
+            <article class="feature-panel terminal-panel">
+
+                <p class="eyebrow">SECRET TERMINAL</p>
+
+                <h3>Talk to the portfolio</h3>
+
+                <div class="terminal-window">
+
+                    <div class="terminal-output" id="terminal-output" aria-live="polite">
+                        Welcome, visitor. Type <strong>help</strong> to see available commands.
+                    </div>
+
+                    <form id="terminal-form" class="terminal-form">
+
+                        <label for="terminal-input">visitor@ian:~$</label>
+
+                        <input
+                            id="terminal-input"
+                            type="text"
+                            autocomplete="off"
+                            spellcheck="false"
+                            aria-label="Terminal command"
+                        >
+
+                        <button type="submit">Run</button>
+
+                    </form>
+
+                </div>
+
+            </article>
+
+
+            <!-- VISITOR CHALLENGE -->
+
+            <article class="feature-panel challenge-panel">
+
+                <p class="eyebrow">A LITTLE CHALLENGE</p>
+
+                <h3>Can you spot the hidden detail?</h3>
+
+                <p>Which language gives this portfolio its interactive behavior?</p>
+
+                <div class="challenge-options">
+
+                    <button type="button" data-answer="html">HTML</button>
+
+                    <button type="button" data-answer="css">CSS</button>
+
+                    <button type="button" data-answer="javascript">JavaScript</button>
+
+                </div>
+
+                <p id="challenge-feedback" class="feature-result" aria-live="polite">
+                    Choose an answer to reveal a bonus fact.
+                </p>
+
+            </article>
+
+
+            <!-- LOCAL GUESTBOOK -->
+
+            <article class="feature-panel guestbook-panel">
+
+                <p class="eyebrow">GUESTBOOK</p>
+
+                <h3>Leave a project prompt</h3>
+
+                <p>Suggest a small problem you think I should solve with code.</p>
+
+                <form id="guestbook-form" class="guestbook-form">
+
+                    <label for="guest-name">Your name (optional)</label>
+
+                    <input
+                        id="guest-name"
+                        type="text"
+                        maxlength="35"
+                        placeholder="Guest"
+                    >
+
+                    <label for="guest-message">Your message</label>
+
+                    <textarea
+                        id="guest-message"
+                        maxlength="180"
+                        rows="3"
+                        placeholder="Build a tool that..."
+                        required
+                    ></textarea>
+
+                    <button type="submit" class="feature-button">
+                        Send suggestion
+                    </button>
+
+                </form>
+
+                <p class="small-note">
+                    Messages are saved only in this browser on this device;
+                    this demo does not send them to a server.
+                </p>
+
+                <ul id="guestbook-entries" class="guestbook-entries" aria-live="polite"></ul>
+
+            </article>
+
+
+            <!-- PERSONAL TOOLKIT -->
+
+            <article class="feature-panel stats-panel">
+
+                <p class="eyebrow">MY DEVELOPER TOOLKIT</p>
+
+                <h3>Tools I’m exploring</h3>
+
+                <div class="toolkit-tags">
+                    <span>HTML</span>
+                    <span>CSS</span>
+                    <span>JavaScript</span>
+                    <span>Python</span>
+                    <span>VS Code</span>
+                    <span>GitHub</span>
+                </div>
+
+                <p class="small-note">
+                    A snapshot of the technologies and tools featured in my skills section
+                    — not live activity or claimed commit counts.
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         ABOUT ME SECTION
+    ================================== -->
+
+    <section id="about">
+
+        <h2>About Me</h2>
+
+        <p>
+            Hello! I'm Ian Njuguna, an aspiring web developer
+            passionate about technology and creating websites.
+
+            I'm currently learning HTML, CSS and JavaScript,
+            with a goal of becoming a professional full-stack developer.
+
+            I enjoy learning new skills, solving problems and
+            turning ideas into reality through code.
+        </p>
+
+    </section>
+
+
+    <!-- =================================
+         CONTACT SECTION
+    ================================== -->
+
+    <section id="contact">
+
+        <h2>Contact Me</h2>
+
+        <p>
+            Have a project in mind or an opportunity?
+            I'd love to hear from you!
+        </p>
+
+        <div class="contact-info">
+
+            <p>
+                Email:
+
+                <a href="mailto:ianno4758@gmail.com">
+                    ianno4758@gmail.com
+                </a>
+            </p>
+
+            <p>
+                Phone:
+
+                <a href="tel:+254702622105">
+                    0702622105
+                </a>
+            </p>
+
+            <p>
+                Location: Nairobi, Kenya
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         FOOTER
+    ================================== -->
+
+    <footer>
+
+        <p>Designed and Built by Ian Njuguna</p>
+
+        <p>© 2026 Ian Njuguna. All Rights Reserved.</p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+</body>
+</html>
